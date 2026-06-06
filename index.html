@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AnDFA 2026 Finals Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #009B2B;
+  --gold: #FCD116;
+  --red: #CE1126;
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --surface: #111111;
+  --surface2: #1A1A1A;
+  --surface3: #222222;
+  --border: rgba(255,255,255,0.1);
+  --text: #EEEEEE;
+  --muted: #888888;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* TOP NAV */
+.topbar {
+  background: var(--surface);
+  border-bottom: 2px solid var(--green);
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px; height: 56px;
+}
+.topbar .logo-wrap {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.topbar .logo-wrap img {
+  width: 38px; height: 38px; border-radius: 50%; object-fit: contain;
+}
+.topbar .brand {
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--gold); letter-spacing: .5px;
+  line-height: 1.15;
+}
+.topbar .brand span { color: var(--green); display: block; font-size: 11px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; }
+.nav-tabs {
+  display: flex; gap: 4px; overflow-x: auto; margin-left: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 600;
+  background: none; border: none; color: var(--muted);
+  padding: 6px 10px; border-radius: 6px; cursor: pointer;
+  white-space: nowrap; transition: all .2s;
+  letter-spacing: .3px;
+}
+.tab-btn.active, .tab-btn:hover { background: rgba(0,155,43,.18); color: var(--green); }
+.tab-btn.active { color: var(--gold); }
+
+/* PAGES */
+.page { display: none; padding: 16px; max-width: 680px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* SECTION HEADERS */
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--gold); letter-spacing: .5px;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title .tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  background: var(--green); color: var(--black);
+  padding: 3px 8px; border-radius: 4px;
+}
+
+/* CARDS */
+.card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card.featured {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #1a1500 0%, #1A1A1A 60%);
+}
+
+/* MATCH CARDS */
+.match-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.match-cat {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.match-cat.u13 { color: #4ECDC4; }
+.match-cat.u15 { color: #FF9F43; }
+.match-cat.d3 { color: var(--gold); }
+.match-time {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; color: var(--muted);
+}
+.status-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 8px; border-radius: 20px;
+  text-transform: uppercase;
+}
+.status-badge.upcoming { background: rgba(255,255,255,.08); color: var(--muted); }
+.status-badge.live { background: var(--red); color: #fff; animation: pulse 1.5s infinite; }
+.status-badge.final { background: var(--green); color: #fff; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.65} }
+
+.match-teams {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 8px; text-align: center;
+}
+.team-side { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.team-logo {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--surface3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--muted); overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.team-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.team-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 600;
+  text-align: center; line-height: 1.2;
+}
+.score-box {
+  font-family: 'Oswald', sans-serif;
+  font-size: 36px; font-weight: 700;
+  color: var(--gold);
+  display: flex; align-items: center; gap: 6px;
+  letter-spacing: -1px;
+}
+.score-sep { color: var(--muted); font-size: 28px; font-weight: 300; }
+
+.goalscorers {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted);
+  line-height: 1.6;
+}
+.goalscorers .g-entry { color: var(--text); }
+
+/* COUNTDOWN */
+.countdown-wrap {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px; margin-bottom: 16px; text-align: center;
+}
+.cd-box {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 6px;
+}
+.cd-num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 32px; font-weight: 700; color: var(--gold);
+  line-height: 1;
+}
+.cd-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+/* EVENT INFO BANNER */
+.event-banner {
+  background: linear-gradient(135deg, #001a08 0%, #0a1f00 50%, #1a1200 100%);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.event-banner .eb-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--gold); letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.event-banner .eb-sub {
+  font-size: 13px; color: var(--green); font-weight: 600;
+  letter-spacing: .5px;
+}
+.event-banner .eb-info {
+  margin-top: 8px; font-size: 12px; color: var(--muted);
+}
+
+/* ADMIN PANELS */
+.form-group { margin-bottom: 14px; }
+.form-label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .5px; margin-bottom: 6px; display: block; text-transform: uppercase; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px; padding: 10px 12px;
+  outline: none; transition: border-color .2s;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--green);
+}
+.form-select option { background: var(--surface3); }
+.form-textarea { resize: vertical; min-height: 80px; }
+.btn {
+  font-family: 'Barlow', sans-serif; font-weight: 700;
+  border: none; border-radius: 8px; cursor: pointer;
+  padding: 10px 18px; font-size: 14px; letter-spacing: .3px;
+  transition: all .18s; width: 100%; margin-top: 4px;
+  text-align: center;
+}
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: #007a22; }
+.btn-gold { background: var(--gold); color: var(--black); }
+.btn-gold:hover { background: #d4ae0f; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: #a50e1e; }
+.btn-ghost { background: var(--surface3); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--green); }
+.btn-sm { padding: 7px 12px; font-size: 13px; width: auto; }
+
+.inline-btns { display: flex; gap: 8px; }
+.inline-btns .btn { flex: 1; }
+
+/* AWARDS */
+.award-card {
+  background: linear-gradient(135deg, #0e0e00 0%, #1a1500 100%);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 12px;
+}
+.award-icon {
+  font-size: 28px; flex-shrink: 0;
+}
+.award-info .award-cat { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.award-info .award-name { font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--gold); font-weight: 600; }
+.award-info .award-club { font-size: 12px; color: var(--green); }
+
+/* GRAPHICS */
+.graphic-preview {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.preview-label {
+  font-size: 11px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 1px; padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+canvas.graphic-canvas {
+  display: block; width: 100%; max-width: 400px;
+  margin: 0 auto;
+}
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--green); color: #fff;
+  padding: 10px 20px; border-radius: 20px;
+  font-size: 13px; font-weight: 600;
+  opacity: 0; transition: opacity .3s;
+  z-index: 999; pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* REPORT LOG */
+.report-entry {
+  background: var(--surface3);
+  border-left: 3px solid var(--green);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 10px 12px; margin-bottom: 8px;
+}
+.report-entry .re-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.report-entry .re-text { font-size: 13px; line-height: 1.5; }
+
+/* TEAM MANAGEMENT */
+.team-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.team-item .ti-logo {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--muted); overflow: hidden;
+  flex-shrink: 0;
+}
+.team-item .ti-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.team-item .ti-name { font-weight: 600; font-size: 14px; flex: 1; }
+.team-item .ti-cat { font-size: 11px; color: var(--muted); }
+.team-item .ti-actions { display: flex; gap: 6px; }
+
+/* OFFICIALS */
+.official-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;
+}
+.official-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Oswald', sans-serif; font-size: 13px; color: var(--gold);
+  flex-shrink: 0; font-weight: 700;
+}
+.official-info { flex: 1; }
+.official-info .oi-name { font-weight: 600; font-size: 14px; }
+.official-info .oi-role { font-size: 11px; color: var(--muted); }
+
+/* ACCORDION */
+.accordion-btn {
+  width: 100%; text-align: left; background: var(--surface3);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; color: var(--text);
+  font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 4px; transition: border-color .2s;
+}
+.accordion-btn:hover { border-color: var(--green); }
+.accordion-btn .acc-arrow { font-size: 18px; transition: transform .25s; }
+.accordion-body {
+  display: none; padding: 12px 0 8px; border-radius: 0 0 8px 8px;
+}
+.accordion-body.open { display: block; }
+
+/* DEV CREDIT */
+.dev-credit {
+  text-align: center; padding: 20px 16px;
+  font-size: 11px; color: var(--muted); letter-spacing: .5px;
+}
+.dev-credit strong { color: var(--green); }
+
+/* LOGO UPLOAD WRAPPER */
+.upload-btn-wrap {
+  position: relative; overflow: hidden; display: inline-block; width: 100%;
+}
+.upload-btn-wrap input[type="file"] {
+  position: absolute; left: 0; top: 0;
+  opacity: 0; width: 100%; height: 100%; cursor: pointer;
+}
+
+/* TRICOLOR STRIPE */
+.tricolor-stripe {
+  height: 4px;
+  background: linear-gradient(to right, var(--red) 33.3%, var(--gold) 33.3% 66.6%, var(--green) 66.6%);
+}
+</style>
+</head>
+<body>
+
+<div class="tricolor-stripe"></div>
+
+<div class="topbar">
+  <div class="logo-wrap">
+    <img id="assoc-logo" src="" alt="AnDFA" onerror="this.style.display='none'" style="display:none">
+    <div id="assoc-logo-placeholder" style="width:38px;height:38px;border-radius:50%;background:var(--surface3);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:10px;color:var(--gold);font-weight:700;text-align:center;line-height:1.1;">AnDFA</div>
+  </div>
+  <div class="brand">
+    AnDFA 2026 Finals<span>Management & Media Portal</span>
+  </div>
+</div>
+
+<div class="nav-tabs" style="padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;display:flex;gap:4px;max-width:100%;">
+  <button class="tab-btn active" onclick="showPage('home')">🏠 Home</button>
+  <button class="tab-btn" onclick="showPage('scores')">⚽ Scores</button>
+  <button class="tab-btn" onclick="showPage('awards')">🏆 Awards</button>
+  <button class="tab-btn" onclick="showPage('graphics')">🎨 Graphics</button>
+  <button class="tab-btn" onclick="showPage('reports')">📋 Reports</button>
+  <button class="tab-btn" onclick="showPage('admin')">⚙️ Admin</button>
+</div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="event-banner">
+    <div class="eb-title">🏆 AnDFA 2026 Grand Finale</div>
+    <div class="eb-sub">Sunday, 7th June 2026 • Anlo SHS Park</div>
+    <div class="eb-info">Anloga District Football Association · Colts U13 · U15 · Division Three</div>
+  </div>
+
+  <div class="section-title">Countdown to Finals <span class="tag">LIVE</span></div>
+  <div class="countdown-wrap">
+    <div class="cd-box"><div class="cd-num" id="cd-days">0</div><div class="cd-label">Days</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-hrs">0</div><div class="cd-label">Hours</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-min">0</div><div class="cd-label">Mins</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-sec">0</div><div class="cd-label">Secs</div></div>
+  </div>
+
+  <div class="section-title">Today's Fixtures</div>
+
+  <div class="card">
+    <div class="match-header">
+      <span class="match-cat u13">Colts Under-13 Final</span>
+      <span class="match-time">11:00 AM</span>
+      <span class="status-badge" id="status-0">Upcoming</span>
+    </div>
+    <div class="match-teams">
+      <div class="team-side">
+        <div class="team-logo" id="logo-home-0"><span>ATK</span></div>
+        <div class="team-name">Atorkor Lions FC</div>
+      </div>
+      <div class="score-box">
+        <span id="score-home-0">-</span><span class="score-sep">:</span><span id="score-away-0">-</span>
+      </div>
+      <div class="team-side">
+        <div class="team-logo" id="logo-away-0"><span>FUT</span></div>
+        <div class="team-name">Future Stars FC</div>
+      </div>
+    </div>
+    <div class="goalscorers" id="goals-0" style="display:none"></div>
+  </div>
+
+  <div class="card">
+    <div class="match-header">
+      <span class="match-cat u15">Colts Under-15 Final</span>
+      <span class="match-time">Follows U13</span>
+      <span class="status-badge" id="status-1">Upcoming</span>
+    </div>
+    <div class="match-teams">
+      <div class="team-side">
+        <div class="team-logo" id="logo-home-1"><span>BRJ</span></div>
+        <div class="team-name">Bright-Joe FC</div>
+      </div>
+      <div class="score-box">
+        <span id="score-home-1">-</span><span class="score-sep">:</span><span id="score-away-1">-</span>
+      </div>
+      <div class="team-side">
+        <div class="team-logo" id="logo-away-1"><span>PHX</span></div>
+        <div class="team-name">Phoenix Height FC</div>
+      </div>
+    </div>
+    <div class="goalscorers" id="goals-1" style="display:none"></div>
+  </div>
+
+  <div class="card featured">
+    <div class="match-header">
+      <span class="match-cat d3">Division Three Championship</span>
+      <span class="match-time">Main Event</span>
+      <span class="status-badge" id="status-2">Upcoming</span>
+    </div>
+    <div class="match-teams">
+      <div class="team-side">
+        <div class="team-logo" id="logo-home-2"><span>WOE</span></div>
+        <div class="team-name">Woe United FC</div>
+      </div>
+      <div class="score-box">
+        <span id="score-home-2">-</span><span class="score-sep">:</span><span id="score-away-2">-</span>
+      </div>
+      <div class="team-side">
+        <div class="team-logo" id="logo-away-2"><span>AGD</span></div>
+        <div class="team-name">Aguadze FC (Dzita)</div>
+      </div>
+    </div>
+    <div class="goalscorers" id="goals-2" style="display:none"></div>
+  </div>
+
+  <div class="dev-credit">Developed by <strong>Francis Normanyo</strong> · Kaizen Technologies</div>
+</div>
+
+<!-- LIVE SCORES PAGE -->
+<div id="page-scores" class="page">
+  <div class="section-title">Live Score Centre <span class="tag">ADMIN</span></div>
+
+  <div id="score-panels"></div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="section-title" style="font-size:16px;margin-bottom:10px;">Add Goalscorer</div>
+    <div class="form-group">
+      <label class="form-label">Match</label>
+      <select class="form-select" id="goal-match">
+        <option value="0">U13 – Atorkor Lions vs Future Stars</option>
+        <option value="1">U15 – Bright-Joe vs Phoenix Height</option>
+        <option value="2">Div3 – Woe United vs Aguadze</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Team</label>
+      <select class="form-select" id="goal-team">
+        <option value="home">Home</option>
+        <option value="away">Away</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Scorer Name</label>
+      <input type="text" class="form-input" id="goal-scorer" placeholder="Player name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Minute</label>
+      <input type="number" class="form-input" id="goal-min" placeholder="e.g. 34" min="1" max="120">
+    </div>
+    <button class="btn btn-green" onclick="addGoal()">⚽ Register Goal</button>
+  </div>
+
+  <div class="card" style="margin-top:8px;">
+    <div class="section-title" style="font-size:16px;margin-bottom:10px;">Card Infractions</div>
+    <div class="form-group">
+      <label class="form-label">Match</label>
+      <select class="form-select" id="card-match">
+        <option value="0">U13</option><option value="1">U15</option><option value="2">Div3</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Player Name</label>
+      <input type="text" class="form-input" id="card-player" placeholder="Player name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Card Type</label>
+      <select class="form-select" id="card-type">
+        <option value="🟨">🟨 Yellow Card</option>
+        <option value="🟥">🟥 Red Card</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Minute</label>
+      <input type="number" class="form-input" id="card-min" placeholder="e.g. 67" min="1" max="120">
+    </div>
+    <button class="btn btn-red" onclick="addCard()">🃏 Log Infraction</button>
+  </div>
+</div>
+
+<!-- AWARDS PAGE -->
+<div id="page-awards" class="page">
+  <div class="section-title">Awards & Laurels <span class="tag">2026</span></div>
+
+  <div id="awards-display"></div>
+
+  <div class="card" style="margin-top:8px;">
+    <div class="section-title" style="font-size:16px;margin-bottom:12px;">Log Award</div>
+    <div class="form-group">
+      <label class="form-label">Award Type</label>
+      <select class="form-select" id="award-type">
+        <option value="potm_u13">Player of the Match – U13</option>
+        <option value="potm_u15">Player of the Match – U15</option>
+        <option value="potm_d3">Player of the Match – Division Three</option>
+        <option value="mpp_colts">Most Promising Player – Colts Season 2026</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Player Name</label>
+      <input type="text" class="form-input" id="award-player" placeholder="Full name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Club</label>
+      <input type="text" class="form-input" id="award-club" placeholder="Club name">
+    </div>
+    <button class="btn btn-gold" onclick="logAward()">🏆 Save Award</button>
+  </div>
+</div>
+
+<!-- GRAPHICS PAGE -->
+<div id="page-graphics" class="page">
+  <div class="section-title">Media Graphic Generator <span class="tag">EXPORT</span></div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:16px;margin-bottom:10px;">Template 1 – Matchday Preview</div>
+    <div class="form-group">
+      <label class="form-label">Select Match</label>
+      <select class="form-select" id="g1-match">
+        <option value="0">U13 – Atorkor Lions vs Future Stars</option>
+        <option value="1">U15 – Bright-Joe vs Phoenix Height</option>
+        <option value="2">Div3 – Woe United vs Aguadze</option>
+      </select>
+    </div>
+    <canvas id="canvas-preview" width="1080" height="1080" class="graphic-canvas"></canvas>
+    <div class="inline-btns" style="margin-top:10px;">
+      <button class="btn btn-green btn-sm" onclick="renderGraphic1()">Preview</button>
+      <button class="btn btn-gold btn-sm" onclick="downloadCanvas('canvas-preview','andfa-preview')">Download</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:16px;margin-bottom:10px;">Template 2 – Final Score Flash</div>
+    <div class="form-group">
+      <label class="form-label">Select Match</label>
+      <select class="form-select" id="g2-match">
+        <option value="0">U13</option><option value="1">U15</option><option value="2">Div3</option>
+      </select>
+    </div>
+    <canvas id="canvas-score" width="1080" height="1080" class="graphic-canvas"></canvas>
+    <div class="inline-btns" style="margin-top:10px;">
+      <button class="btn btn-green btn-sm" onclick="renderGraphic2()">Preview</button>
+      <button class="btn btn-gold btn-sm" onclick="downloadCanvas('canvas-score','andfa-score')">Download</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:16px;margin-bottom:10px;">Template 3 – Champions Banner</div>
+    <div class="form-group">
+      <label class="form-label">Select Match</label>
+      <select class="form-select" id="g3-match">
+        <option value="0">U13</option><option value="1">U15</option><option value="2">Div3</option>
+      </select>
+    </div>
+    <canvas id="canvas-champ" width="1080" height="1080" class="graphic-canvas"></canvas>
+    <div class="inline-btns" style="margin-top:10px;">
+      <button class="btn btn-green btn-sm" onclick="renderGraphic3()">Preview</button>
+      <button class="btn btn-gold btn-sm" onclick="downloadCanvas('canvas-champ','andfa-champions')">Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORTS PAGE -->
+<div id="page-reports" class="page">
+  <div class="section-title">Disciplinary Log <span class="tag">SECURE</span></div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Official match reports must be submitted within 1 hour of final whistle to safeguard against disputes.</p>
+
+  <div class="card">
+    <div class="section-title" style="font-size:16px;margin-bottom:10px;">Submit Match Report</div>
+    <div class="form-group">
+      <label class="form-label">Match</label>
+      <select class="form-select" id="report-match">
+        <option value="0">U13 Final</option><option value="1">U15 Final</option><option value="2">Division Three Final</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Submitted By (Referee / Commissioner)</label>
+      <input type="text" class="form-input" id="report-by" placeholder="Official name & role">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Report Summary</label>
+      <textarea class="form-textarea" id="report-text" placeholder="Enter key incidents, decisions, yellow/red cards, protests, injuries..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Attach PDF Report (optional)</label>
+      <div class="upload-btn-wrap">
+        <button class="btn btn-ghost" style="margin:0;">📎 Choose PDF File</button>
+        <input type="file" accept=".pdf" id="report-file" onchange="handleReportFile(this)">
+      </div>
+      <div id="report-file-name" style="font-size:12px;color:var(--green);margin-top:6px;"></div>
+    </div>
+    <button class="btn btn-green" onclick="submitReport()">📥 Submit Report</button>
+  </div>
+
+  <div class="section-title" style="margin-top:20px;">Submitted Reports</div>
+  <div id="reports-list"><p style="color:var(--muted);font-size:13px;">No reports submitted yet.</p></div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="page-admin" class="page">
+  <div class="section-title">Administration <span class="tag">ADMIN</span></div>
+
+  <!-- ASSOCIATION LOGO -->
+  <button class="accordion-btn" onclick="toggleAccordion('acc-assoc')">
+    🏟️ Association Logo <span class="acc-arrow" id="arrow-acc-assoc">▸</span>
+  </button>
+  <div class="accordion-body" id="acc-assoc">
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label">Upload AnDFA Logo</label>
+        <div class="upload-btn-wrap">
+          <button class="btn btn-ghost" style="margin:0;">📁 Upload Association Logo</button>
+          <input type="file" accept="image/*" onchange="uploadAssocLogo(this)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM MANAGEMENT -->
+  <button class="accordion-btn" onclick="toggleAccordion('acc-teams')">
+    👥 Team Logos & Names <span class="acc-arrow" id="arrow-acc-teams">▸</span>
+  </button>
+  <div class="accordion-body" id="acc-teams">
+    <div id="team-list"></div>
+    <div class="card" style="margin-top:10px;">
+      <div class="section-title" style="font-size:15px;margin-bottom:10px;">Upload / Update Team Logo</div>
+      <div class="form-group">
+        <label class="form-label">Select Team</label>
+        <select class="form-select" id="upload-team-select" onchange="updateUploadTeamName()">
+          <option value="0">Atorkor Lions FC (U13 Home)</option>
+          <option value="1">Future Stars FC (U13 Away)</option>
+          <option value="2">Bright-Joe FC (U15 Home)</option>
+          <option value="3">Phoenix Height FC (U15 Away)</option>
+          <option value="4">Woe United FC (Div3 Home)</option>
+          <option value="5">Aguadze FC Dzita (Div3 Away)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Team Name (edit if needed)</label>
+        <input type="text" class="form-input" id="edit-team-name" placeholder="Team name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Logo</label>
+        <div class="upload-btn-wrap">
+          <button class="btn btn-ghost" style="margin:0;">📁 Upload Team Logo</button>
+          <input type="file" accept="image/*" onchange="uploadTeamLogo(this)">
+        </div>
+      </div>
+      <button class="btn btn-green" onclick="saveTeamEdit()">💾 Save Team</button>
+    </div>
+  </div>
+
+  <!-- PLAYER NAMES FOR AWARDS -->
+  <button class="accordion-btn" onclick="toggleAccordion('acc-players')">
+    🎖️ Player Award Names <span class="acc-arrow" id="arrow-acc-players">▸</span>
+  </button>
+  <div class="accordion-body" id="acc-players">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Pre-load player names for quick award entry. Use the Awards tab to officially log winners.</p>
+    <div id="player-roster"></div>
+    <div class="card" style="margin-top:8px;">
+      <div class="form-group">
+        <label class="form-label">Player Name</label>
+        <input type="text" class="form-input" id="new-player-name" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Club</label>
+        <input type="text" class="form-input" id="new-player-club" placeholder="Club">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="new-player-cat">
+          <option value="U13">U13</option><option value="U15">U15</option><option value="Div3">Division Three</option>
+        </select>
+      </div>
+      <button class="btn btn-green" onclick="addPlayerRoster()">➕ Add Player</button>
+    </div>
+  </div>
+
+  <!-- OFFICIALS -->
+  <button class="accordion-btn" onclick="toggleAccordion('acc-officials')">
+    🦺 Referees & Commissioners <span class="acc-arrow" id="arrow-acc-officials">▸</span>
+  </button>
+  <div class="accordion-body" id="acc-officials">
+    <div id="officials-list"></div>
+    <div class="card" style="margin-top:8px;">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="official-name" placeholder="Official's full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Role</label>
+        <select class="form-select" id="official-role">
+          <option>Referee</option>
+          <option>Assistant Referee</option>
+          <option>Match Commissioner</option>
+          <option>Fourth Official</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Assigned Match</label>
+        <select class="form-select" id="official-match">
+          <option value="0">U13 Final</option>
+          <option value="1">U15 Final</option>
+          <option value="2">Division Three Final</option>
+        </select>
+      </div>
+      <div class="inline-btns">
+        <button class="btn btn-green" onclick="addOfficial()">➕ Add Official</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCH STATUS CONTROLS -->
+  <button class="accordion-btn" onclick="toggleAccordion('acc-status')">
+    🔴 Match Status Control <span class="acc-arrow" id="arrow-acc-status">▸</span>
+  </button>
+  <div class="accordion-body" id="acc-status">
+    <div id="status-controls"></div>
+  </div>
+
+  <div class="dev-credit" style="margin-top:20px;">
+    AnDFA 2026 Finals Portal<br>
+    Developed by <strong>Francis Normanyo</strong> · Kaizen Technologies
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA STORE
+// ============================================================
+const CATS = ['U13','U15','Div3'];
+const CAT_LABELS = ['Colts Under-13','Colts Under-15','Division Three'];
+const CAT_FULL = ['2026 AnDFA Colts U13 Champions','2026 AnDFA Colts U15 Champions','2026 AnDFA Division Three Champions'];
+
+let state = {
+  teams: [
+    {id:0,name:'Atorkor Lions FC',short:'ATK',match:0,side:'home',logo:null},
+    {id:1,name:'Future Stars FC',short:'FUT',match:0,side:'away',logo:null},
+    {id:2,name:'Bright-Joe FC',short:'BRJ',match:1,side:'home',logo:null},
+    {id:3,name:'Phoenix Height FC',short:'PHX',match:1,side:'away',logo:null},
+    {id:4,name:'Woe United FC',short:'WOE',match:2,side:'home',logo:null},
+    {id:5,name:'Aguadze FC (Dzita)',short:'AGD',match:2,side:'away',logo:null},
+  ],
+  matches: [
+    {id:0,cat:'U13',homeScore:null,awayScore:null,status:'Upcoming',goals:[],cards:[]},
+    {id:1,cat:'U15',homeScore:null,awayScore:null,status:'Upcoming',goals:[],cards:[]},
+    {id:2,cat:'Div3',homeScore:null,awayScore:null,status:'Upcoming',goals:[],cards:[]},
+  ],
+  awards: {},
+  reports: [],
+  officials: [],
+  players: [],
+  assocLogo: null,
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='scores') renderScorePanels();
+  if(id==='awards') renderAwards();
+  if(id==='admin') { renderTeamList(); renderOfficials(); renderStatusControls(); renderPlayerRoster(); updateUploadTeamName(); }
+  if(id==='reports') renderReports();
+}
+
+function toggleAccordion(id) {
+  const body = document.getElementById(id);
+  const arrow = document.getElementById('arrow-'+id);
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  arrow.textContent = open ? '▸' : '▾';
+}
+
+// ============================================================
+// COUNTDOWN
+// ============================================================
+const EVENT_DATE = new Date('2026-06-07T11:00:00');
+function updateCountdown() {
+  const now = new Date();
+  const diff = EVENT_DATE - now;
+  if(diff <= 0) {
+    ['days','hrs','min','sec'].forEach(u => document.getElementById('cd-'+u).textContent = '0');
+    return;
+  }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cd-days').textContent = d;
+  document.getElementById('cd-hrs').textContent = h;
+  document.getElementById('cd-min').textContent = m;
+  document.getElementById('cd-sec').textContent = s;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ============================================================
+// SCORE + MATCH DISPLAY
+// ============================================================
+function getTeam(matchId, side) {
+  return state.teams.find(t => t.match === matchId && t.side === side);
+}
+
+function renderAllMatchCards() {
+  for(let i=0;i<3;i++) {
+    const m = state.matches[i];
+    const hT = getTeam(i,'home'), aT = getTeam(i,'away');
+    const hS = document.getElementById('score-home-'+i);
+    const aS = document.getElementById('score-away-'+i);
+    if(hS) hS.textContent = m.homeScore !== null ? m.homeScore : '-';
+    if(aS) aS.textContent = m.awayScore !== null ? m.awayScore : '-';
+
+    // update logos on home page
+    updateLogoEl(document.getElementById('logo-home-'+i), hT);
+    updateLogoEl(document.getElementById('logo-away-'+i), aT);
+
+    const sb = document.getElementById('status-'+i);
+    if(sb) {
+      sb.textContent = m.status;
+      sb.className = 'status-badge ' + (m.status==='Live' ? 'live' : m.status==='Final' ? 'final' : 'upcoming');
+    }
+
+    const gDiv = document.getElementById('goals-'+i);
+    if(gDiv) {
+      if(m.goals.length || m.cards.length) {
+        gDiv.style.display = 'block';
+        let html = '';
+        m.goals.forEach(g => html += `<span class="g-entry">⚽ ${g.player} (${g.min}') [${g.side==='home' ? hT.name : aT.name}]</span><br>`);
+        m.cards.forEach(c => html += `<span class="g-entry">${c.type} ${c.player} (${c.min}')</span><br>`);
+        gDiv.innerHTML = html;
+      } else { gDiv.style.display = 'none'; }
+    }
+  }
+}
+
+function updateLogoEl(el, team) {
+  if(!el || !team) return;
+  if(team.logo) {
+    el.innerHTML = `<img src="${team.logo}" alt="${team.name}">`;
+  } else {
+    el.innerHTML = `<span>${team.short}</span>`;
+  }
+}
+
+// ============================================================
+// SCORE ADMIN PANELS
+// ============================================================
+function renderScorePanels() {
+  const container = document.getElementById('score-panels');
+  let html = '';
+  state.matches.forEach((m,i) => {
+    const hT = getTeam(i,'home'), aT = getTeam(i,'away');
+    html += `
+    <div class="card" style="margin-bottom:12px;">
+      <div class="match-header">
+        <span class="match-cat ${m.cat.toLowerCase()}">${CAT_LABELS[i]}</span>
+        <span class="status-badge ${m.status==='Live'?'live':m.status==='Final'?'final':'upcoming'}">${m.status}</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+        <span style="flex:1;font-size:13px;text-align:center;">${hT.name}</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input type="number" id="sc-h-${i}" value="${m.homeScore??''}" min="0" max="99"
+            style="width:48px;text-align:center;font-family:Oswald,sans-serif;font-size:22px;font-weight:700;background:var(--surface3);border:1px solid var(--border);border-radius:6px;color:var(--gold);padding:4px;">
+          <span style="color:var(--muted);font-size:20px;">:</span>
+          <input type="number" id="sc-a-${i}" value="${m.awayScore??''}" min="0" max="99"
+            style="width:48px;text-align:center;font-family:Oswald,sans-serif;font-size:22px;font-weight:700;background:var(--surface3);border:1px solid var(--border);border-radius:6px;color:var(--gold);padding:4px;">
+        </div>
+        <span style="flex:1;font-size:13px;text-align:center;">${aT.name}</span>
+      </div>
+      <div class="inline-btns">
+        <button class="btn btn-ghost btn-sm" onclick="setStatus(${i},'Upcoming')">⏳ Upcoming</button>
+        <button class="btn btn-red btn-sm" onclick="setStatus(${i},'Live')">🔴 Live</button>
+        <button class="btn btn-green btn-sm" onclick="setStatus(${i},'Final')">✅ Final</button>
+      </div>
+      <button class="btn btn-gold" style="margin-top:8px;" onclick="updateScore(${i})">💾 Update Score</button>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function updateScore(i) {
+  const h = document.getElementById('sc-h-'+i).value;
+  const a = document.getElementById('sc-a-'+i).value;
+  state.matches[i].homeScore = h !== '' ? parseInt(h) : null;
+  state.matches[i].awayScore = a !== '' ? parseInt(a) : null;
+  renderAllMatchCards();
+  toast('Score updated!');
+}
+
+function setStatus(i, status) {
+  state.matches[i].status = status;
+  renderScorePanels();
+  renderAllMatchCards();
+  toast('Status: ' + status);
+}
+
+function addGoal() {
+  const mi = parseInt(document.getElementById('goal-match').value);
+  const side = document.getElementById('goal-team').value;
+  const player = document.getElementById('goal-scorer').value.trim();
+  const min = document.getElementById('goal-min').value;
+  if(!player || !min) { toast('Enter scorer and minute'); return; }
+
+  state.matches[mi].goals.push({player, side, min});
+  if(side==='home') {
+    state.matches[mi].homeScore = (state.matches[mi].homeScore || 0) + 1;
+  } else {
+    state.matches[mi].awayScore = (state.matches[mi].awayScore || 0) + 1;
+  }
+  document.getElementById('goal-scorer').value = '';
+  document.getElementById('goal-min').value = '';
+  renderAllMatchCards();
+  renderScorePanels();
+  toast('⚽ Goal registered!');
+}
+
+function addCard() {
+  const mi = parseInt(document.getElementById('card-match').value);
+  const player = document.getElementById('card-player').value.trim();
+  const type = document.getElementById('card-type').value;
+  const min = document.getElementById('card-min').value;
+  if(!player||!min) { toast('Enter player and minute'); return; }
+  state.matches[mi].cards.push({player,type,min});
+  document.getElementById('card-player').value='';
+  document.getElementById('card-min').value='';
+  renderAllMatchCards();
+  toast('Card logged!');
+}
+
+// ============================================================
+// AWARDS
+// ============================================================
+const AWARD_META = {
+  potm_u13: {label:'Player of the Match', cat:'U13 Final', icon:'⭐'},
+  potm_u15: {label:'Player of the Match', cat:'U15 Final', icon:'⭐'},
+  potm_d3:  {label:'Player of the Match', cat:'Division Three Final', icon:'🌟'},
+  mpp_colts:{label:'Most Promising Player', cat:'Colts Season 2026', icon:'🏅'},
+};
+
+function renderAwards() {
+  const d = document.getElementById('awards-display');
+  const keys = Object.keys(state.awards);
+  if(!keys.length) { d.innerHTML = '<p style="color:var(--muted);font-size:13px;margin-bottom:12px;">No awards logged yet.</p>'; return; }
+  let html = '';
+  keys.forEach(k => {
+    const aw = state.awards[k]; const meta = AWARD_META[k];
+    html += `<div class="award-card">
+      <div class="award-icon">${meta.icon}</div>
+      <div class="award-info">
+        <div class="award-cat">${meta.label} · ${meta.cat}</div>
+        <div class="award-name">${aw.player}</div>
+        <div class="award-club">${aw.club}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="deleteAward('${k}')" style="color:var(--red);border-color:var(--red);flex-shrink:0;">✕</button>
+    </div>`;
+  });
+  d.innerHTML = html;
+}
+
+function logAward() {
+  const type = document.getElementById('award-type').value;
+  const player = document.getElementById('award-player').value.trim();
+  const club = document.getElementById('award-club').value.trim();
+  if(!player) { toast('Enter player name'); return; }
+  state.awards[type] = {player, club};
+  document.getElementById('award-player').value='';
+  document.getElementById('award-club').value='';
+  renderAwards();
+  toast('🏆 Award saved!');
+}
+
+function deleteAward(k) {
+  delete state.awards[k];
+  renderAwards();
+  toast('Award removed');
+}
+
+// ============================================================
+// TEAM MANAGEMENT
+// ============================================================
+function renderTeamList() {
+  const d = document.getElementById('team-list');
+  let html = '';
+  state.teams.forEach(t => {
+    html += `<div class="team-item">
+      <div class="ti-logo" id="adm-logo-${t.id}">${t.logo ? `<img src="${t.logo}">` : `<span style="font-size:9px">${t.short}</span>`}</div>
+      <div style="flex:1;">
+        <div class="ti-name">${t.name}</div>
+        <div class="ti-cat">${CAT_LABELS[t.match]} · ${t.side==='home'?'Home':'Away'}</div>
+      </div>
+    </div>`;
+  });
+  d.innerHTML = html;
+}
+
+function updateUploadTeamName() {
+  const sel = document.getElementById('upload-team-select');
+  if(!sel) return;
+  const i = parseInt(sel.value);
+  const nameInput = document.getElementById('edit-team-name');
+  if(nameInput) nameInput.value = state.teams[i].name;
+}
+
+let pendingTeamLogo = null;
+function uploadTeamLogo(input) {
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { pendingTeamLogo = e.target.result; toast('Logo loaded, click Save Team'); };
+  reader.readAsDataURL(file);
+}
+
+function saveTeamEdit() {
+  const i = parseInt(document.getElementById('upload-team-select').value);
+  const newName = document.getElementById('edit-team-name').value.trim();
+  if(newName) state.teams[i].name = newName;
+  if(pendingTeamLogo) { state.teams[i].logo = pendingTeamLogo; pendingTeamLogo = null; }
+  renderTeamList();
+  renderAllMatchCards();
+  toast('Team updated!');
+}
+
+// ============================================================
+// OFFICIALS
+// ============================================================
+function renderOfficials() {
+  const d = document.getElementById('officials-list');
+  if(!state.officials.length) { d.innerHTML='<p style="color:var(--muted);font-size:13px;">No officials added yet.</p>'; return; }
+  let html='';
+  state.officials.forEach((o,i) => {
+    const initials = o.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    html += `<div class="official-item">
+      <div class="official-avatar">${initials}</div>
+      <div class="official-info">
+        <div class="oi-name">${o.name}</div>
+        <div class="oi-role">${o.role} · ${CAT_LABELS[o.match]}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="removeOfficial(${i})" style="color:var(--red);border-color:var(--red);flex-shrink:0;">✕</button>
+    </div>`;
+  });
+  d.innerHTML = html;
+}
+
+function addOfficial() {
+  const name = document.getElementById('official-name').value.trim();
+  const role = document.getElementById('official-role').value;
+  const match = parseInt(document.getElementById('official-match').value);
+  if(!name) { toast('Enter official name'); return; }
+  state.officials.push({name,role,match});
+  document.getElementById('official-name').value='';
+  renderOfficials();
+  toast('Official added!');
+}
+
+function removeOfficial(i) {
+  state.officials.splice(i,1);
+  renderOfficials();
+  toast('Official removed');
+}
+
+// ============================================================
+// PLAYER ROSTER
+// ============================================================
+function renderPlayerRoster() {
+  const d = document.getElementById('player-roster');
+  if(!state.players.length) { d.innerHTML='<p style="color:var(--muted);font-size:13px;">No players added yet.</p>'; return; }
+  let html='';
+  state.players.forEach((p,i) => {
+    html += `<div class="team-item">
+      <div style="flex:1;">
+        <div class="ti-name">${p.name}</div>
+        <div class="ti-cat">${p.club} · ${p.cat}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="removePlayer(${i})" style="color:var(--red);border-color:var(--red);">✕</button>
+    </div>`;
+  });
+  d.innerHTML = html;
+}
+
+function addPlayerRoster() {
+  const name = document.getElementById('new-player-name').value.trim();
+  const club = document.getElementById('new-player-club').value.trim();
+  const cat = document.getElementById('new-player-cat').value;
+  if(!name) { toast('Enter player name'); return; }
+  state.players.push({name,club,cat});
+  document.getElementById('new-player-name').value='';
+  document.getElementById('new-player-club').value='';
+  renderPlayerRoster();
+  toast('Player added!');
+}
+
+function removePlayer(i) {
+  state.players.splice(i,1);
+  renderPlayerRoster();
+  toast('Player removed');
+}
+
+// ============================================================
+// STATUS CONTROLS (ADMIN)
+// ============================================================
+function renderStatusControls() {
+  const d = document.getElementById('status-controls');
+  let html = '';
+  state.matches.forEach((m,i) => {
+    html += `<div class="card" style="margin-bottom:8px;">
+      <div class="match-cat ${m.cat.toLowerCase()}" style="margin-bottom:8px;">${CAT_LABELS[i]}</div>
+      <div class="inline-btns">
+        <button class="btn btn-ghost btn-sm" onclick="setStatus(${i},'Upcoming')">⏳ Upcoming</button>
+        <button class="btn btn-red btn-sm" onclick="setStatus(${i},'Live')">🔴 Live</button>
+        <button class="btn btn-green btn-sm" onclick="setStatus(${i},'Final')">✅ Final</button>
+      </div>
+    </div>`;
+  });
+  d.innerHTML = html;
+}
+
+// ============================================================
+// REPORTS
+// ============================================================
+let pendingReportFile = null;
+function handleReportFile(input) {
+  const f = input.files[0];
+  if(f) {
+    pendingReportFile = f.name;
+    document.getElementById('report-file-name').textContent = '📄 ' + f.name;
+  }
+}
+
+function submitReport() {
+  const match = parseInt(document.getElementById('report-match').value);
+  const by = document.getElementById('report-by').value.trim();
+  const text = document.getElementById('report-text').value.trim();
+  if(!by || !text) { toast('Fill in name and report summary'); return; }
+  const now = new Date();
+  state.reports.push({
+    match, by, text,
+    file: pendingReportFile,
+    time: now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+  });
+  pendingReportFile = null;
+  document.getElementById('report-by').value='';
+  document.getElementById('report-text').value='';
+  document.getElementById('report-file-name').textContent='';
+  renderReports();
+  toast('📥 Report submitted!');
+}
+
+function renderReports() {
+  const d = document.getElementById('reports-list');
+  if(!state.reports.length) { d.innerHTML='<p style="color:var(--muted);font-size:13px;">No reports submitted yet.</p>'; return; }
+  let html='';
+  state.reports.forEach((r,i) => {
+    html += `<div class="report-entry">
+      <div class="re-meta">${CAT_LABELS[r.match]} · Submitted at ${r.time} · by ${r.by}${r.file?' · 📄 '+r.file:''}</div>
+      <div class="re-text">${r.text}</div>
+    </div>`;
+  });
+  d.innerHTML = html;
+}
+
+// ============================================================
+// ASSOCIATION LOGO
+// ============================================================
+function uploadAssocLogo(input) {
+  const f = input.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    state.assocLogo = e.target.result;
+    const img = document.getElementById('assoc-logo');
+    const ph = document.getElementById('assoc-logo-placeholder');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    ph.style.display = 'none';
+    toast('Association logo updated!');
+  };
+  reader.readAsDataURL(f);
+}
+
+// ============================================================
+// GRAPHICS ENGINE
+// ============================================================
+const GH_COLORS = { red:'#CE1126', gold:'#FCD116', green:'#009B2B', black:'#0A0A0A', white:'#FFFFFF' };
+
+function drawBgPattern(ctx, w, h) {
+  ctx.fillStyle = '#050A05';
+  ctx.fillRect(0,0,w,h);
+  // tricolor stripe at top
+  ctx.fillStyle = GH_COLORS.red;  ctx.fillRect(0,0,w,h*0.018);
+  ctx.fillStyle = GH_COLORS.gold; ctx.fillRect(0,h*0.018,w,h*0.018);
+  ctx.fillStyle = GH_COLORS.green;ctx.fillRect(0,h*0.036,w,h*0.018);
+  ctx.fillStyle = GH_COLORS.green;ctx.fillRect(0,h-h*0.018,w,h*0.018);
+  ctx.fillStyle = GH_COLORS.gold; ctx.fillRect(0,h-h*0.036,w,h*0.018);
+  ctx.fillStyle = GH_COLORS.red;  ctx.fillRect(0,h-h*0.054,w,h*0.018);
+  // subtle hex pattern
+  ctx.globalAlpha = 0.04;
+  for(let x=0;x<w;x+=60) for(let y=0;y<h;y+=52) {
+    ctx.beginPath();
+    for(let s=0;s<6;s++) {
+      ctx.lineTo(x+25*Math.cos(s*Math.PI/3), y+25*Math.sin(s*Math.PI/3));
+    }
+    ctx.closePath();
+    ctx.strokeStyle = GH_COLORS.gold; ctx.lineWidth=1;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawAssocLogo(ctx, cx, y, size) {
+  return new Promise(resolve => {
+    if(!state.assocLogo) { resolve(); return; }
+    const img = new Image();
+    img.onload = () => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, y+size/2, size/2, 0, Math.PI*2);
+      ctx.clip();
+      ctx.drawImage(img, cx-size/2, y, size, size);
+      ctx.restore();
+      resolve();
+    };
+    img.onerror = resolve;
+    img.src = state.assocLogo;
+  });
+}
+
+function drawTeamLogo(ctx, team, cx, cy, r) {
+  return new Promise(resolve => {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle='#1A1A1A'; ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.2)'; ctx.lineWidth=2; ctx.stroke();
+    if(team.logo) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
+        ctx.drawImage(img, cx-r, cy-r, r*2, r*2);
+        ctx.restore(); ctx.restore(); resolve();
+      };
+      img.onerror = () => {
+        ctx.fillStyle=GH_COLORS.gold; ctx.font=`bold ${r*0.55}px Oswald,sans-serif`;
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(team.short, cx, cy);
+        ctx.restore(); resolve();
+      };
+      img.src = team.logo;
+    } else {
+      ctx.fillStyle=GH_COLORS.gold; ctx.font=`bold ${r*0.55}px sans-serif`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(team.short, cx, cy);
+      ctx.restore(); resolve();
+    }
+  });
+}
+
+async function renderGraphic1() {
+  const mi = parseInt(document.getElementById('g1-match').value);
+  const canvas = document.getElementById('canvas-preview');
+  const ctx = canvas.getContext('2d');
+  const w=1080, h=1080;
+  const m=state.matches[mi], hT=getTeam(mi,'home'), aT=getTeam(mi,'away');
+
+  drawBgPattern(ctx,w,h);
+
+  // Header area
+  ctx.fillStyle='rgba(0,155,43,0.15)'; ctx.fillRect(0,80,w,220);
+  ctx.strokeStyle=GH_COLORS.green; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(0,80); ctx.lineTo(w,80); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,300); ctx.lineTo(w,300); ctx.stroke();
+
+  // Assoc logo
+  await drawAssocLogo(ctx, w/2-50, 100, 100);
+
+  // Title
+  ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 52px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText('GRAND FINALE', w/2+70, 110);
+  ctx.fillStyle=GH_COLORS.green; ctx.font='bold 28px sans-serif';
+  ctx.fillText('AnDFA 2026 · '+CAT_LABELS[mi], w/2+70, 168);
+
+  // VS section
+  ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 120px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('VS', w/2, 540);
+
+  // Team logos
+  await drawTeamLogo(ctx, hT, 240, 540, 150);
+  await drawTeamLogo(ctx, aT, 840, 540, 150);
+
+  // Team names
+  ctx.fillStyle=GH_COLORS.white; ctx.font='bold 34px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText(hT.name, 240, 710); ctx.fillText(aT.name, 840, 710);
+
+  // Venue
+  ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 26px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='bottom';
+  ctx.fillText('🏟 Live from Anlo SHS Park · Anloga', w/2, h-80);
+  ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.font='20px sans-serif';
+  ctx.fillText('Sunday, 7th June 2026', w/2, h-50);
+}
+
+async function renderGraphic2() {
+  const mi = parseInt(document.getElementById('g2-match').value);
+  const canvas = document.getElementById('canvas-score');
+  const ctx = canvas.getContext('2d');
+  const w=1080,h=1080;
+  const m=state.matches[mi], hT=getTeam(mi,'home'), aT=getTeam(mi,'away');
+  const hS = m.homeScore !== null ? m.homeScore : '-';
+  const aS = m.awayScore !== null ? m.awayScore : '-';
+
+  drawBgPattern(ctx,w,h);
+
+  ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 50px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText('FINAL SCORE', w/2, 100);
+  ctx.fillStyle=GH_COLORS.green; ctx.font='bold 28px sans-serif';
+  ctx.fillText(CAT_LABELS[mi]+' Final', w/2, 160);
+
+  await drawTeamLogo(ctx, hT, 230, 420, 140);
+  await drawTeamLogo(ctx, aT, 850, 420, 140);
+
+  ctx.fillStyle=GH_COLORS.white; ctx.font='bold 34px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText(hT.name, 230, 580); ctx.fillText(aT.name, 850, 580);
+
+  ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 180px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(`${hS} - ${aS}`, w/2, 430);
+
+  // Goalscorers
+  const goals = m.goals;
+  if(goals.length) {
+    let hGoals=[], aGoals=[];
+    goals.forEach(g => (g.side==='home'?hGoals:aGoals).push(g));
+    ctx.font='24px sans-serif'; ctx.textBaseline='top';
+    ctx.fillStyle='rgba(255,255,255,0.8)';
+    let gy=650;
+    hGoals.forEach(g => { ctx.textAlign='left'; ctx.fillText(`⚽ ${g.player} ${g.min}'`, 60, gy); gy+=34; });
+    gy=650;
+    aGoals.forEach(g => { ctx.textAlign='right'; ctx.fillText(`${g.player} ${g.min}' ⚽`, w-60, gy); gy+=34; });
+  }
+
+  ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 24px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='bottom';
+  ctx.fillText('AnDFA 2026 Grand Finale · Anlo SHS Park', w/2, h-60);
+}
+
+async function renderGraphic3() {
+  const mi = parseInt(document.getElementById('g3-match').value);
+  const canvas = document.getElementById('canvas-champ');
+  const ctx = canvas.getContext('2d');
+  const w=1080,h=1080;
+  const m=state.matches[mi];
+  const winSide = (m.homeScore!==null && m.awayScore!==null) ? (m.homeScore>m.awayScore?'home':m.homeScore<m.awayScore?'away':'draw') : 'home';
+  const champTeam = getTeam(mi, winSide==='draw'?'home':winSide);
+
+  drawBgPattern(ctx,w,h);
+
+  // Trophy arc
+  ctx.strokeStyle=GH_COLORS.gold; ctx.lineWidth=4;
+  ctx.beginPath(); ctx.arc(w/2,580,320,Math.PI,2*Math.PI); ctx.stroke();
+
+  await drawAssocLogo(ctx, w/2-55, 100, 110);
+
+  ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 48px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  ctx.fillText('🏆  CHAMPIONS  🏆', w/2+60, 115);
+
+  ctx.fillStyle=GH_COLORS.green; ctx.font='bold 28px sans-serif';
+  ctx.fillText(CAT_FULL[mi], w/2+60, 170);
+
+  await drawTeamLogo(ctx, champTeam, w/2, 440, 200);
+
+  ctx.fillStyle=GH_COLORS.white; ctx.font='bold 46px sans-serif';
+  ctx.textBaseline='top';
+  ctx.fillText(champTeam.name, w/2, 666);
+
+  // POTM
+  const potmKey = ['potm_u13','potm_u15','potm_d3'][mi];
+  const potm = state.awards[potmKey];
+  if(potm) {
+    ctx.fillStyle='rgba(252,209,22,0.12)';
+    ctx.beginPath(); ctx.roundRect(w/2-250,760,500,80,14); ctx.fill();
+    ctx.strokeStyle=GH_COLORS.gold; ctx.lineWidth=1.5;
+    ctx.stroke();
+    ctx.fillStyle=GH_COLORS.gold; ctx.font='bold 20px sans-serif';
+    ctx.fillText('⭐ Player of the Match', w/2, 780);
+    ctx.fillStyle=GH_COLORS.white; ctx.font='bold 30px sans-serif';
+    ctx.fillText(potm.player, w/2, 808);
+  }
+
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='20px sans-serif';
+  ctx.textBaseline='bottom';
+  ctx.fillText('AnDFA 2026 · Anloga District Football Association', w/2, h-60);
+}
+
+function downloadCanvas(id, name) {
+  const c = document.getElementById(id);
+  const a = document.createElement('a');
+  a.download = name+'.png'; a.href = c.toDataURL('image/png'); a.click();
+  toast('Downloading graphic...');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderAllMatchCards();
+</script>
+</body>
+</html>
